@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Santa Assignment</title>
+  <script>
+    // ==========================
+    //  EDIT EMPLOYEE NAMES HERE
+    // ==========================
+    const employees = [
+     
+      "Hashamulla Khan",
+"Arun Kumar A",
+"Ramya Shree M L",
+"Ramesh S",
+"Neeraj R Shetty",
+"Zubaida Banu M",
+"Laxmana D",
+"Varun Raj P",
+"Suri Babu",
+"Geetha",
+"Supreeth Gowda H S",
+"Vineethi",
+"Hareesh Y",
+ "R Gunashekar",
+"VijayLakshmi",
+"Farraz",
+"Shridhanya",
+"Suma",
+"Loura",
+"Nischal",
+"Chandra k",
+"Rashmi Gowda R",
+"Sujoy",
+"Lakshmi prasana",
+"Vinay Kumar V S",
+      ];
+
+    // Shuffle array
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // Assign unique Secret Santa names
+    function assignNames() {
+      let receivers = shuffle([...employees]);
+      const assignments = {};
+
+      for (let i = 0; i < employees.length; i++) {
+        if (employees[i] === receivers[i]) {
+          // If self-assigned, reshuffle and restart
+          return assignNames();
+        }
+        assignments[employees[i]] = receivers[i];
+      }
+      return assignments;
+    }
+
+    const assignedPairs = assignNames();
+
+    function showReceiver() {
+      const name = document.getElementById("empName").value.trim();
+      const output = document.getElementById("result");
+
+      if (!employees.includes(name)) {
+        output.innerHTML = `<span style='color:red'>Name not found. Please enter the correct name.</span>`;
+        return;
+      }
+
+      output.innerHTML = `<h2>Your Secret Santa Person is:</h2><h1>${assignedPairs[name]}</h1>`;
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎅 Secret Santa 2025</h1>
+    <img src="data:image/png;base64,8GUrcnq/JsuEAS5LCB6SIyQQiJUCKwzsTJBD7ocydIknYnOOUictZE6C5EDlni5T...IgCIIgCIIgCIIgCIIgCIIgCIIgCIJsTv5PtOTFDFPNY94AAAAASUVORK5CYII=" alt="SWS Logo" style="width:120px; margin:10px;">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAACF8/9hAAA..." alt="Lifeline Logo" style="width:120px; margin:10px;">
+    <h3>Suresh Wellness Solutions &amp; Lifeline Healthcare Consultancy Services</h3>
+    <p>Enter your name to get your Secret Santa assignment</p>
+
+    <input id="empName" placeholder="Enter your name" />
+    <br />
+    <button onclick="showReceiver()">Show My Secret Santa</button>
+
+    <div id="result" style="margin-top:20px; font-size:20px;"></div>
+  </div>
+</body>
+</html>
